@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Allows Grecorder background recording foreground service to run reliably
+    without aggressive Doze interruption while recording other apps.
+-->
+<config>
+    <allow-in-power-save-except-idle package="com.graphium.recorder" />
+</config>

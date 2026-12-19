@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Recorder</string>
+    <string name="qs_tile_label">Recorder</string>
+    <string name="channel_recording_name">Active Recording</string>
+    <string name="channel_recording_desc">Live controls and status while recording in the background</string>
+</resources>

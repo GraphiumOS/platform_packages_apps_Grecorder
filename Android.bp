@@ -1,0 +1,85 @@
+// GraphiumOS Grecorder (com.graphium.recorder), built from source.
+// Multi-mode voice, internal app audio (WhatsApp, Instagram, etc.), dual-mix, and
+// background screen+audio recorder using Jetpack Compose & Graphium design language.
+// Included by vendor/graphium/config/common.mk.
+
+android_app {
+    name: "Grecorder",
+    srcs: [
+        "src/**/*.kt",
+    ],
+    resource_dirs: ["res"],
+    manifest: "AndroidManifest.xml",
+
+    sdk_version: "system_current",
+    privileged: true,
+    product_specific: true,
+    min_sdk_version: "29",
+    target_sdk_version: "36",
+
+    overrides: [
+        "SoundRecorder",
+        "Recorder",
+    ],
+
+    optimize: {
+        enabled: false,
+    },
+
+    kotlincflags: [
+        "-opt-in=androidx.compose.material3.ExperimentalMaterial3Api",
+        "-opt-in=androidx.compose.material3.ExperimentalMaterial3ExpressiveApi",
+        "-opt-in=androidx.compose.foundation.ExperimentalFoundationApi",
+        "-opt-in=androidx.compose.foundation.layout.ExperimentalLayoutApi",
+    ],
+
+    static_libs: [
+        "androidx.activity_activity-ktx",
+        "androidx.activity_activity-compose",
+        "androidx.appcompat_appcompat",
+        "androidx.compose.animation_animation",
+        "androidx.compose.animation_animation-core",
+        "androidx.compose.foundation_foundation",
+        "androidx.compose.material3_material3",
+        "androidx.compose.material_material-icons-extended",
+        "androidx.compose.runtime_runtime",
+        "androidx.compose.ui_ui",
+        "androidx.compose.ui_ui-graphics",
+        "androidx.core_core-ktx",
+        "androidx.lifecycle_lifecycle-runtime-ktx",
+        "androidx.lifecycle_lifecycle-runtime-compose",
+        "androidx.lifecycle_lifecycle-viewmodel-ktx",
+        "com.google.android.material_material",
+        "kotlinx-coroutines-android",
+    ],
+
+    required: [
+        "privapp-permissions_grecorder",
+        "sysconfig_grecorder",
+        "default-permissions_grecorder",
+    ],
+}
+
+prebuilt_etc {
+    name: "privapp-permissions_grecorder",
+    src: "privapp-permissions_com.graphium.recorder.xml",
+    sub_dir: "permissions",
+    filename_from_src: true,
+    product_specific: true,
+}
+
+prebuilt_etc {
+    name: "sysconfig_grecorder",
+    src: "sysconfig_com.graphium.recorder.xml",
+    sub_dir: "sysconfig",
+    filename_from_src: true,
+    product_specific: true,
+}
+
+prebuilt_etc {
+    name: "default-permissions_grecorder",
+    src: "default-permissions_com.graphium.recorder.xml",
+    sub_dir: "default-permissions",
+    filename_from_src: true,
+    product_specific: true,
+}
